@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "viewports": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "pages": [
+    "analysis",
+    "history",
+    "workout",
+    "meal",
+    "chat"
+  ],
+  "extra_checks": [
+    "calibration controls visibility",
+    "assistant prompt chips",
+    "seven-day meal editor"
+  ],
+  "javascript_errors": []
+}

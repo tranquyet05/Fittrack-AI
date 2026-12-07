@@ -1,0 +1,39 @@
+<section id="meal" class="page" hidden>
+  <div class="page-heading">
+    <div>
+      <h1>Meal plans</h1>
+      <p class="intro">Get meal ideas based on your preferences and foods to avoid.</p>
+    </div>
+    <button type="button" class="secondary" data-open="chat" data-jump="trainingProfileTitle">
+      Edit food preferences
+    </button>
+  </div>
+  <div class="plan-toolbar card">
+    <div class="toolbar-copy">
+      <span class="small-icon">
+        <svg>
+          <use href="#i-meal" />
+        </svg>
+      </span>
+      <div>
+        <h2>Plan your weekly meals</h2>
+        <p>Review ingredients and edit meals before saving.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button data-sample="meal" class="secondary">Use a sample meal plan</button
+      ><button data-ai="meal" class="primary">
+        <svg>
+          <use href="#i-spark" /></svg
+        >Generate meal plan with AI
+      </button>
+    </div>
+  </div>
+  <p class="inline-status plan-availability" role="status" hidden></p>
+  <p class="fine">AI uses your food preferences, foods to avoid, and your most recent meal plan rating.</p>
+  <div id="mealDraft"></div>
+  <p id="mealListStatus" class="inline-status" role="status" hidden></p>
+  <div id="mealSaved" class="saved-plans"></div>
+  <div id="mealPagination" class="list-pagination" role="navigation"
+       aria-label="Saved meal plan pagination" hidden></div>
+</section>

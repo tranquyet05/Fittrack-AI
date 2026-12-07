@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "javascript_errors": [],
+  "checks": [
+    "upload, actual pose, result, save",
+    "history",
+    "sample workout edit and save",
+    "AI missing key message",
+    "390px responsive layout"
+  ],
+  "camera": "NOT RUN: physical webcam requires manual verification"
+}

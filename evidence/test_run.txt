@@ -1,0 +1,28 @@
+test_01_actual_pose_save_restart (__main__.Flows.test_01_actual_pose_save_restart) ... INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1796136663.930543   13952 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796136663.967728   13952 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796136663.993669   13952 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+ok
+test_02_bad_image (__main__.Flows.test_02_bad_image) ... ok
+test_03_missing_landmarks (__main__.Flows.test_03_missing_landmarks) ... W0000 00:00:1796136664.332569   11440 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796136664.374868    3904 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+ok
+test_04_invalid_measurement (__main__.Flows.test_04_invalid_measurement) ... W0000 00:00:1796136664.625373    3740 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796136664.661256   15152 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796136664.901649    8916 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796136664.945824     888 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+ok
+test_05_calibration (__main__.Flows.test_05_calibration) ... ok
+test_06_bmi (__main__.Flows.test_06_bmi) ... ok
+test_07_model_missing_and_incompatible (__main__.Flows.test_07_model_missing_and_incompatible) ... ok
+test_08_ai_no_key (__main__.Flows.test_08_ai_no_key) ... ok
+test_09_ai_timeout_and_error_mock (__main__.Flows.test_09_ai_timeout_and_error_mock) ... ok
+test_10_ai_plan_save_mock (__main__.Flows.test_10_ai_plan_save_mock) ... ok
+test_11_sample_and_profile (__main__.Flows.test_11_sample_and_profile) ... ok
+test_12_csrf (__main__.Flows.test_12_csrf) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.264s
+
+OK

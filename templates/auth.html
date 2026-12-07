@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content="{{ csrf }}" />
+    <meta name="theme-color" content="#102923" />
+    <title>{{ 'Sign up' if registering else 'Sign in' }} · FitTrack AI</title>
+    <link rel="icon" href="{{ url_for('static', filename='fittrack-mark.svg') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=15) }}" />
+    <script src="{{ url_for('static', filename='auth.js', v=2) }}" defer></script>
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <aside class="auth-cover" aria-labelledby="fittrack-intro">
+        <a class="auth-brand" href="{{ url_for('index') }}" aria-label="FitTrack AI home">
+          <img src="{{ url_for('static', filename='fittrack-mark.svg') }}" alt="" />
+          <span class="auth-brand-name">FitTrack <small>AI</small></span>
+        </a>
+        <div class="auth-cover-content">
+          <h2 id="fittrack-intro">Your fitness workspace</h2>
+          <ul>
+            <li>Review your body analysis and track estimates over time.</li>
+            <li>Build workout and meal plans around your routine.</li>
+            <li>Connect a Gemini key in AI Settings for online coaching.</li>
+          </ul>
+        </div>
+      </aside>
+      <section class="auth-card" aria-labelledby="auth-title">
+        <h1 id="auth-title">{{ 'Create your account' if registering else 'Sign in to FitTrack' }}</h1>
+        <p class="auth-intro">
+          {{ 'Choose a username and password to get started.' if registering else
+             'Access your saved results and fitness plans.' }}
+        </p>
+        {% if error and not error_field %}
+          <p id="authError" class="auth-error" role="alert">{{ error }}</p>
+        {% endif %}
+        <form id="authForm" method="post" action="{{ url_for('register' if registering else 'login') }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}" />
+          <div class="auth-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" value="{{ username }}" maxlength="32"
+                   autocomplete="username" autocapitalize="none" spellcheck="false" required
+                   {% if registering %}minlength="3" pattern="[A-Za-z0-9_]{3,32}"{% endif %}
+                   {% if error_field == 'username' %}aria-invalid="true" aria-describedby="authError" autofocus
+                   {% elif registering %}aria-describedby="usernameHint"{% endif %} />
+            {% if error_field == 'username' %}
+              <p id="authError" class="auth-error" role="alert">{{ error }}</p>
+            {% elif registering %}
+              <p id="usernameHint" class="fine">3–32 letters, numbers, or underscores.</p>
+            {% endif %}
+          </div>
+          <div class="auth-field">
+            <label for="password">Password</label>
+            <div class="password-field">
+              <input id="password" name="password" type="password" required
+                     maxlength="{{ 8 if registering else 128 }}"
+                     autocomplete="{{ 'new-password' if registering else 'current-password' }}"
+                     {% if registering %}minlength="6" pattern="(?=.*[\p{P}\p{S}]).{6,8}"
+                       aria-describedby="passwordHint{% if error_field == 'password' %} authError{% endif %}"{% endif %}
+                     {% if error_field == 'password' %}aria-invalid="true" autofocus{% endif %} />
+              <button class="password-toggle" type="button" aria-label="Show password"
+                      title="Show password" aria-controls="password{% if registering %} confirm_password{% endif %}" hidden>
+                <svg data-eye-open viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+                <svg data-eye-closed viewBox="0 0 24 24" aria-hidden="true" hidden>
+                  <path d="M3 3l18 18m-4-4c-1.5.7-3.2 1-5 1-6.4 0-10-6-10-6a16 16 0 0 1 4-4m4-2c.7-.1 1.3-.2 2-.2 6.4 0 10 6.2 10 6.2a17 17 0 0 1-2 2.5" />
+                </svg>
+              </button>
+            </div>
+            {% if registering %}
+              <p id="passwordHint" class="fine password-hint">
+                Use 6–8 characters, including a symbol such as !, @, or #.
+              </p>
+            {% endif %}
+            {% if error_field == 'password' %}
+              <p id="authError" class="auth-error" role="alert">{{ error }}</p>
+            {% endif %}
+          </div>
+          {% if registering %}
+            <div class="auth-field">
+              <label for="confirm_password">Confirm password</label>
+              <input id="confirm_password" name="confirm_password" type="password" required
+                     minlength="6" maxlength="8" autocomplete="new-password"
+                     {% if error_field == 'confirm_password' %}
+                       aria-invalid="true" aria-describedby="authError" autofocus
+                     {% endif %} />
+              {% if error_field == 'confirm_password' %}
+                <p id="authError" class="auth-error" role="alert">{{ error }}</p>
+              {% endif %}
+            </div>
+          {% endif %}
+          <button class="primary wide" type="submit">{{ 'Sign up' if registering else 'Sign in' }}</button>
+        </form>
+        <p class="auth-switch">
+          {% if registering %}
+            Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+          {% else %}
+            New to FitTrack? <a href="{{ url_for('register') }}">Create an account</a>
+          {% endif %}
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

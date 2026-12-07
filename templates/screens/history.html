@@ -1,0 +1,23 @@
+<section id="history" class="page" hidden>
+  <div class="page-heading">
+    <div>
+      <h1>Analysis history</h1>
+      <p class="intro">Browse saved results and compare estimates taken with the same method.</p>
+    </div>
+    <button type="button" class="secondary" data-open="analysis">New analysis</button>
+  </div>
+  <div class="card filter-card">
+    <form id="historyFilters" class="filters">
+      <label> Analysis ID<input id="search" maxlength="80" placeholder="Search by ID…" /></label
+      ><label>From date<input id="start" type="date" /></label
+      ><label>To date<input id="end" type="date" /></label
+      ><button id="filter" class="primary" type="submit">Apply filters</button>
+      <button id="clearFilters" class="secondary" type="button">Clear</button>
+    </form>
+    <p class="fine">Date filters use UTC. Results display in your device’s local time.</p>
+  </div>
+  <p id="historyStatus" class="inline-status" role="status" hidden></p>
+  <div id="records"></div>
+  <div id="historyPagination" class="list-pagination" role="navigation"
+       aria-label="History pagination" hidden></div>
+</section>

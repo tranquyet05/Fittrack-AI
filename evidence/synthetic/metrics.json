@@ -1,0 +1,26 @@
+{
+  "data_kind": "synthetic engineering only",
+  "height_source": "measured height_cm",
+  "rows": 80,
+  "train_rows": 60,
+  "test_rows": 20,
+  "train_participants": 30,
+  "test_participants": 10,
+  "participant_overlap": 0,
+  "models": {
+    "measurements": {
+      "mae_kg": 1.9089515584406698
+    },
+    "measurements_and_image": {
+      "mae_kg": 1.6284748176971207
+    }
+  },
+  "calibrated_height": {
+    "samples": 0,
+    "mae_cm": null,
+    "status": "NOT RUN: no reference annotations"
+  },
+  "estimated_height_pipeline": {
+    "status": "NOT RUN: no reference annotations"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "files": 53,
+  "checks": [
+    "ZIP integrity and allowlist",
+    "no .env, instance, virtualenv or vendor photo",
+    "no matching API key pattern",
+    "extracted Flask server launched on an available local port",
+    "actual pose analysis, save and history",
+    "sample workout create and save"
+  ],
+  "environment": "Extracted source uses existing verified .venv; dependencies were not installed in a second clean venv."
+}

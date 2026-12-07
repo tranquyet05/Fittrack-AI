@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>
+    FitTrack AI presentation</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #182e25;
+      font-family: Arial;
+      color: #1b342a;
+    }
+    .slide {
+      background: #f5f6ee;
+      min-height: 100vh;
+      padding: 8vh 8vw;
+      display: none;
+      position: relative;
+    }
+    .slide.active {
+      display: block;
+    }
+    .kicker {
+      font-size: 15px;
+      letter-spacing: 3px;
+      color: #57734a;
+    }
+    h1 {
+      font-size: 44px;
+      line-height: 1.15;
+      max-width: 1100px;
+      margin: 45px 0 20px;
+    }
+    p.subtitle {
+      font-size: 23px;
+      color: #5c735c;
+    }
+    ul {
+      padding-left: 25px;
+      margin-top: 45px;
+      max-width: 1100px;
+    }
+    li {
+      font-size: 25px;
+      line-height: 1.5;
+      margin: 20px 0;
+    }
+    footer {
+      position: absolute;
+      bottom: 35px;
+      left: 8vw;
+      right: 8vw;
+      font-size: 13px;
+      color: #60725f;
+    }
+    footer span {
+      float: right;
+    }
+    #controls {
+      position: fixed;
+      bottom: 10px;
+      right: 15px;
+      z-index: 10;
+    }
+    button {
+      padding: 8px;
+      background: #d5e8ae;
+      border: 0;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+    @media print {
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+      .slide,
+      .slide.active {
+        display: block;
+        width: 13.333in;
+        height: 7.5in;
+        min-height: 0;
+        padding: 55px 75px;
+        break-after: page;
+      }
+      h1 {
+        font-size: 36px;
+        margin-top: 30px;
+      }
+      li {
+        font-size: 22px;
+        margin: 17px 0;
+      }
+      p.subtitle {
+        font-size: 21px;
+      }
+      footer {
+        left: 75px;
+        right: 75px;
+      }
+      #controls {
+        display: none;
+      }
+    }
+  </style>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>FitTrack AI</h1>
+    <p class="subtitle">Body weight estimation from images and anthropometric data</p>
+    <ul>
+      <li>IIT3241, topic 09</li>
+      <li>[StudentName] / [StudentID]</li>
+      <li>Engineering demonstration, 1 December 2026</li>
+    </ul>
+    <footer>Topic 09 <span>1 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>A local workflow for adult fitness tracking</h1>
+    <p class="subtitle">Python connects image processing to a saved result</p>
+    <ul>
+      <li>Photograph and waist measurement</li>
+      <li>Measured or reference-calibrated height</li>
+      <li>Estimated weight and BMI, with history</li>
+    </ul>
+    <footer>Topic 09 <span>2 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>The browser captures, Python computes</h1>
+    <p class="subtitle">Flask, Jinja, MediaPipe Pose, scikit-learn and SQLite</p>
+    <ul>
+      <li>Camera or upload: preview and annotate</li>
+      <li>Vision: validate landmarks and extract shoulder ratio</li>
+      <li>Regression: predict weight, calculate BMI, save on review</li>
+    </ul>
+    <footer>Topic 09 <span>3 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>Image scale requires a reference</h1>
+    <p class="subtitle">Calibration uses four points confirmed by the user</p>
+    <ul>
+      <li>Object top and bottom, crown and floor</li>
+      <li>Height = body pixels / reference pixels × reference cm</li>
+      <li>Coplanar object and straight camera reduce geometric error</li>
+    </ul>
+    <footer>Topic 09 <span>4 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>The image feature enters the regression</h1>
+    <p class="subtitle">Shoulder width divided by apparent nose-to-foot span</p>
+    <ul>
+      <li>Inputs: height cm, waist cm, shoulder ratio</li>
+      <li>JSON metadata checks feature order, units and version</li>
+      <li>Pose has no crown landmark. Calibration uses separate manual points</li>
+    </ul>
+    <footer>Topic 09 <span>5 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>History preserves the result and its origin</h1>
+    <p class="subtitle">Photographs remain outside SQLite</p>
+    <ul>
+      <li>Analyses: UUID, timestamp, measurements and estimates</li>
+      <li>Profile: one current local record</li>
+      <li>Plans: seven days, sample or AI source, profile snapshot</li>
+    </ul>
+    <footer>Topic 09 <span>6 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>Synthetic evaluation checks the scripts</h1>
+    <p class="subtitle">No measured human accuracy result is available</p>
+    <ul>
+      <li>80 synthetic rows, 40 synthetic IDs</li>
+      <li>60 train rows, 20 test rows, zero participant overlap</li>
+      <li>Synthetic MAE: measurements 1.909 kg, combined 1.628 kg</li>
+      <li>Reference-height MAE: not run. Real weight MAE: not run</li>
+    </ul>
+    <footer>Topic 09 <span>7 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>Optional features are secondary</h1>
+    <p class="subtitle">The assessed workflow is image-based weight estimation</p>
+    <ul>
+      <li>Workout and meal pages are separate extras</li>
+      <li>Sample plans are labelled and editable</li>
+      <li>Online generation is not part of the evaluated result</li>
+    </ul>
+    <footer>Topic 09 <span>8 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>Observed technical checks passed</h1>
+    <p class="subtitle">Evidence comes from backend and browser runs</p>
+    <ul>
+      <li>12 backend test methods passed</li>
+      <li>Browser upload, analysis, save and history passed</li>
+      <li>Sample-plan editing and 390px layout checked</li>
+      <li>Physical webcam and real-data MAE remain unverified</li>
+    </ul>
+    <footer>Topic 09 <span>9 / 10</span></footer>
+  </section>
+  <section class="slide">
+    <div class="kicker">FITTRACK AI / IIT3241</div>
+    <h1>Demonstration and next steps</h1>
+    <p class="subtitle">Show a complete workflow and an invalid image</p>
+    <ul>
+      <li>Capture or permitted upload, analyse, save, retrieve</li>
+      <li>Blank image: explain missing landmarks</li>
+      <li>Collect permitted real measurements and evaluate error</li>
+      <li>Complete manual camera checks before claiming them</li>
+    </ul>
+    <footer>Topic 09 <span>10 / 10</span></footer>
+  </section>
+  <div id="controls">
+    <button onclick="go(-1)">←</button><button onclick="go(1)">→</button
+    ><button onclick="document.documentElement.requestFullscreen()">Fullscreen</button>
+  </div>
+  <script>
+    let n = 0;
+    const s = [...document.querySelectorAll(".slide")];
+    function go(d) {
+      n = Math.max(0, Math.min(s.length - 1, n + d));
+      s.forEach((x, i) => x.classList.toggle("active", i === n));
+    }
+    go(0);
+    document.onkeydown = (e) => {
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) go(1);
+      if (["ArrowLeft", "PageUp"].includes(e.key)) go(-1);
+    };
+  </script>
+</html>

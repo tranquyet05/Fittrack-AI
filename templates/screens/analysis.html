@@ -1,0 +1,271 @@
+<section id="analysis" class="page">
+  <div class="page-heading">
+    <div>
+    <h1>Body Analysis</h1>
+    <p class="intro">Add a full-body photo, enter your measurements, then review and save your results.</p>
+    </div>
+    <span class="heading-symbol">
+      <svg>
+        <use href="#i-scan" />
+      </svg>
+    </span>
+  </div>
+  <div class="demo-notice" role="note">
+    <svg aria-hidden="true"><use href="#i-info" /></svg>
+    <p><strong>Demo model.</strong> Weight and BMI estimates use synthetic data and have not been
+      validated on real people.</p>
+  </div>
+  <div class="overview-strip" aria-label="Saved measurements overview">
+    <div class="overview-item">
+      <span class="overview-icon">
+        <svg>
+          <use href="#i-scan" />
+        </svg>
+      </span>
+      <div><span>Saved analyses</span><strong id="overviewCount">—</strong></div>
+    </div>
+    <div class="overview-item">
+      <span class="overview-icon blue">
+        <svg>
+          <use href="#i-weight" />
+        </svg>
+      </span>
+      <div>
+        <span>Latest estimated weight</span><strong id="overviewWeight">No data yet</strong>
+      </div>
+    </div>
+    <div class="overview-item">
+      <span class="overview-icon purple">
+        <svg>
+          <use href="#i-chart" />
+        </svg>
+      </span>
+      <div>
+        <span>Latest estimated BMI</span><strong id="overviewBmi">No data yet</strong>
+      </div>
+    </div>
+    <button class="overview-history" data-open="history">View history</button>
+  </div>
+  <div class="workflow-steps">
+    <span class="current" id="stepImage"><b>1</b>Photo</span><i></i
+    ><span id="stepMeasure"><b>2</b>Measurements</span><i></i
+    ><span id="stepResult"><b>3</b>Results</span>
+  </div>
+  <div class="analysis-grid">
+    <article class="card capture-card">
+      <div class="card-title">
+        <div>
+          <h2>Full-body image</h2>
+          <p>Take or upload a full-body image</p>
+        </div>
+        <span class="pill"><i></i><span id="captureState">Ready</span></span>
+      </div>
+      <div class="stage" id="dropzone">
+        <video id="video" autoplay playsinline hidden></video><canvas id="canvas" hidden></canvas>
+        <div id="empty">
+          <div class="scan-grid"></div>
+          <div class="scan-corner tl"></div>
+          <div class="scan-corner tr"></div>
+          <div class="scan-corner bl"></div>
+          <div class="scan-corner br"></div>
+          <div class="scan-tag">FULL BODY SCAN</div>
+          <svg class="body-illustration" viewBox="0 0 300 380" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient
+                id="bodyFill"
+                x1="150"
+                y1="0"
+                x2="150"
+                y2="380"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#c6f37d" stop-opacity=".16" />
+                <stop offset="1" stop-color="#c6f37d" stop-opacity=".02" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="150" cy="354" rx="73" ry="12" fill="#c6f37d" opacity=".06" />
+            <circle cx="150" cy="49" r="27" fill="url(#bodyFill)" stroke="#667c59" />
+            <path
+              d="M132 76v13l-35 14-19 74-18 63 17 6 24-62 14-42 6 73-9 124h24
+                 l14-104 14 104h24l-9-124 6-73 14 42 24 62 17-6-18-63-19-74-35-14V76"
+              fill="url(#bodyFill)"
+              stroke="#667c59"
+              stroke-width="1.5"
+            />
+            <g stroke="#b7ed72" stroke-opacity=".45" stroke-dasharray="4 5">
+              <path d="M97 109h106M117 198h66M150 89v239M99 109l22 102 29 15 29-15 22-102" />
+            </g>
+            <g fill="#c7f58b">
+              <circle cx="99" cy="109" r="4" />
+              <circle cx="201" cy="109" r="4" />
+              <circle cx="121" cy="211" r="4" />
+              <circle cx="179" cy="211" r="4" />
+              <circle cx="125" cy="290" r="3" />
+              <circle cx="175" cy="290" r="3" />
+              <circle cx="83" cy="177" r="3" />
+              <circle cx="217" cy="177" r="3" />
+            </g>
+            <path d="M48 171h204" stroke="#c7f58b" stroke-opacity=".7" />
+            <path d="M48 172h204v38H48z" fill="url(#bodyFill)" />
+          </svg>
+          <span class="scan-label shoulder">Shoulder landmarks <i></i></span
+          ><span class="scan-label posture"><i></i>Full-body pose</span>
+          <div class="empty-caption">
+            <h3>Add a full-body photo</h3>
+            <p>Drop a photo here or choose an option below.</p>
+          </div>
+        </div>
+      </div>
+      <div class="actions capture-actions">
+        <button id="camera" class="primary">
+          <svg>
+            <use href="#i-camera" /></svg
+          >Open camera</button
+        ><button id="capture" class="primary" hidden>Take photo</button
+        ><button id="uploadButton" class="secondary">
+          <svg>
+            <use href="#i-upload" /></svg
+          >Upload photo</button
+        ><input id="upload" type="file" accept="image/jpeg,image/png" hidden /><button
+          id="stop"
+          class="icon-button"
+          aria-label="Close camera"
+          title="Close camera"
+        >
+          <svg>
+            <use href="#i-stop" />
+          </svg>
+        </button>
+      </div>
+      <div id="gestureControls" hidden>
+        <label class="check">
+          <input id="gestureEnabled" type="checkbox" checked />
+          Take a photo automatically when you hold up a V sign
+        </label>
+        <p id="gestureHint" class="fine" role="status"></p>
+      </div>
+      <div class="capture-meta">
+        <span>JPEG, PNG · Up to 8 MB</span
+        ><span
+          ><svg>
+            <use href="#i-shield" /></svg
+          >FitTrack does not store analysis photos</span
+        >
+      </div>
+      <div id="calibrationTools" hidden>
+        <p id="pointHelp" class="muted">Mark both ends of the reference object, the top of your head, and the point where you touch the floor.</p>
+        <button id="resetPoints" class="secondary">Reset four reference points</button>
+      </div>
+    </article>
+    <div class="analysis-side">
+      <article class="card measurement-card">
+        <div class="card-title">
+          <div>
+            <h2>Your measurements</h2>
+          </div>
+          <span class="small-icon">
+            <svg>
+              <use href="#i-scan" />
+            </svg>
+          </span>
+        </div>
+        <p class="form-description">Combine your measurements with the image to estimate body metrics.</p>
+        <label for="waist">Waist circumference</label>
+        <div class="unit-input">
+          <input
+            id="waist"
+            type="number"
+            min="40"
+            max="180"
+            step="any"
+            placeholder="80"
+            inputmode="decimal"
+          /><span>cm</span>
+        </div>
+        <label class="check">
+          <input id="waistUnknown" type="checkbox" />
+          I do not know my waist measurement
+        </label>
+        <p id="waistUnknownHint" class="fine" hidden>
+          FitTrack uses a separate demo model based on your image and height.
+        </p>
+        <label for="heightMode">Height source</label
+        ><select id="heightMode">
+          <option value="manual">Enter measured height</option>
+          <option value="reference">Estimate from a reference object in the photo</option>
+        </select>
+        <div id="manual">
+          <label for="height">Measured height</label>
+          <div class="unit-input">
+            <input
+              id="height"
+              type="number"
+              min="120"
+              max="230"
+              step="any"
+              placeholder="170"
+              inputmode="decimal"
+            /><span>cm</span>
+          </div>
+        </div>
+        <div id="reference" hidden>
+          <label for="referenceHeight">Reference object height</label>
+          <div class="unit-input">
+            <input
+              id="referenceHeight"
+              type="number"
+              min="10"
+              max="250"
+              step="any"
+              value="100"
+            /><span>cm</span>
+          </div>
+          <p class="fine">
+            Select four points in this order: top of the object, bottom of the object, top of your head,
+            and where you touch the floor.
+          </p>
+        </div>
+        <p id="coachImageHint" class="fine" hidden>
+          When you click Analyze body, AI Coach receives a smaller copy of the photo for feedback.
+          Only use photos you have permission to share.
+        </p>
+        <p id="coachImageAvailability" class="fine" role="status"></p>
+        <p id="analysisStatus" class="inline-status" role="status" hidden></p>
+        <button id="analyze" class="primary wide">
+          <svg>
+            <use href="#i-spark" /></svg
+          >Analyze body
+        </button>
+        <div class="estimate-note">
+          <svg>
+            <use href="#i-info" /></svg
+          ><span>Results are estimates and are not a substitute for measurements or medical diagnosis.</span>
+        </div>
+      </article>
+      <article class="capture-guide">
+        <span class="small-icon">
+          <svg>
+            <use href="#i-check" />
+          </svg>
+        </span>
+        <div>
+          <h3>How to take a useful photo</h3>
+          <p>
+            Stand upright and face the camera in good light. Keep your head, feet, shoulders, and hips visible.
+            Place the reference object at the same distance from the camera as you.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+  <article id="result" class="card" tabindex="-1" hidden></article>
+  <article id="coachImageReview" class="card" hidden>
+    <h2>AI Coach photo feedback</h2>
+    <div id="coachImageNotes" aria-live="polite"></div>
+  </article>
+  <div class="bottom-note">
+    <svg>
+      <use href="#i-shield" /></svg
+    ><span>FitTrack saves results only when you choose to save them.</span>
+  </div>
+</section>

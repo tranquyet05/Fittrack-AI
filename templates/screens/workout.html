@@ -1,0 +1,39 @@
+<section id="workout" class="page" hidden>
+  <div class="page-heading">
+    <div>
+      <h1>Workouts</h1>
+      <p class="intro">Build a seven-day schedule around your goals, time, and equipment.</p>
+    </div>
+    <button type="button" class="secondary" data-open="chat" data-jump="trainingProfileTitle">
+      Edit training profile
+    </button>
+  </div>
+  <div class="plan-toolbar card">
+    <div class="toolbar-copy">
+      <span class="small-icon">
+        <svg>
+          <use href="#i-calendar" />
+        </svg>
+      </span>
+      <div>
+        <h2>Start a new workout week</h2>
+        <p>Review and edit each day before saving.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button data-sample="workout" class="secondary">Use a sample workout</button
+      ><button data-ai="workout" class="primary">
+        <svg>
+          <use href="#i-spark" /></svg
+        >Generate workout with AI
+      </button>
+    </div>
+  </div>
+  <p class="inline-status plan-availability" role="status" hidden></p>
+  <p class="fine">AI uses your training profile and your most recent workout rating.</p>
+  <div id="workoutDraft"></div>
+  <p id="workoutListStatus" class="inline-status" role="status" hidden></p>
+  <div id="workoutSaved" class="saved-plans"></div>
+  <div id="workoutPagination" class="list-pagination" role="navigation"
+       aria-label="Saved workout pagination" hidden></div>
+</section>

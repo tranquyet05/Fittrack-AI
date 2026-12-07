@@ -1,0 +1,99 @@
+<section id="chat" class="page" hidden>
+  <div class="page-heading">
+    <div>
+    <h1>AI Coach</h1>
+    <p class="intro">Ask a question or update the profile used to personalize your plans.</p>
+    </div>
+  </div>
+  <div class="chat-layout">
+    <article class="card chat-card">
+      <div class="card-title">
+        <div class="chat-title">
+          <span class="assistant-icon"
+            ><svg><use href="#i-spark" /></svg
+          ></span>
+          <div>
+            <h2>Conversation</h2>
+            <p>Hello, <span data-account-name>{{ identity.full_name or identity.username }}</span>!</p>
+          </div>
+        </div>
+      </div>
+      <p id="aiStatus" class="provider-status" role="status"></p>
+      <div class="actions">
+        <button class="secondary" type="button" data-open="account">AI Settings</button>
+        <button type="button" class="secondary" data-open="workout">Sample workout</button
+        ><button type="button" class="secondary" data-open="meal">Sample meal plan</button>
+      </div>
+      <div class="chat-welcome">
+        <svg><use href="#i-spark" /></svg>
+        <h3>What would you like help with?</h3>
+        <p>Ask about workouts, meals, or building lasting habits.</p>
+        <div class="prompt-chips">
+          <button data-prompt="How should I start working out based on my training profile?">
+            Get started with exercise</button
+          ><button data-prompt="How can I build a consistent exercise habit?">
+            Stay motivated
+          </button>
+        </div>
+      </div>
+      <div id="messages" role="log" aria-label="Coaching conversation"></div>
+      <form id="chatForm">
+        <label for="question">Your question</label
+        ><textarea
+          id="question"
+          maxlength="3000"
+          required
+          placeholder="What would you like to work on today?"
+        ></textarea>
+        <p id="chatRequestStatus" class="inline-status" role="status" hidden></p>
+        <div class="chat-compose-footer">
+          <button class="primary" type="submit">Send message</button>
+          <button id="progressButton" class="secondary" type="button">View progress</button>
+          <button id="resetChat" class="secondary" type="button">New conversation</button>
+        </div>
+      </form>
+      <p class="fine">
+        When you send a question, AI Coach uses your training profile, your latest analysis,
+        and up to four recent exchanges. View progress summarizes your history on this device.
+      </p>
+    </article>
+    <article class="card profile-card">
+      <div class="card-title">
+        <h2 id="trainingProfileTitle">Training profile</h2>
+        <span class="small-icon"
+          ><svg><use href="#i-user" /></svg
+        ></span>
+      </div>
+      <form id="profileForm">
+        {% for key, label in [
+          ('goal', 'Goal'),
+          ('experience', 'Experience'),
+          ('sessions', 'Sessions per week'),
+          ('minutes', 'Minutes per session'),
+          ('equipment', 'Equipment'),
+          ('diet', 'Food preferences'),
+          ('avoid', 'Foods to avoid or limit')
+        ] %}
+          <label>
+            {{ label }}
+            <input
+              name="{{ key }}"
+              value="{{ profile[key] }}"
+              {% if key in ['sessions', 'minutes'] %}
+                type="number"
+                required
+                min="{{ 1 if key == 'sessions' else 10 }}"
+                max="{{ 7 if key == 'sessions' else 120 }}"
+                step="1"
+              {% else %}
+                maxlength="500"
+              {% endif %}
+            />
+          </label>
+        {% endfor %}
+        <p id="profileStatus" class="inline-status" role="status" hidden></p>
+        <button class="primary wide" type="submit">Save profile</button>
+      </form>
+    </article>
+  </div>
+</section>

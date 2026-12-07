@@ -1,0 +1,13 @@
+{
+  "run": 12,
+  "failures": 0,
+  "errors": 0,
+  "real_pose_model": true,
+  "ai_calls": "mocked, no live AI verification",
+  "not_run": [
+    "physical camera and permission denial",
+    "reference height accuracy on real measured subjects",
+    "real weight MAE",
+    "live AI provider"
+  ]
+}
