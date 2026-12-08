@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+import time
 import unicodedata
 from urllib.parse import urlsplit
 import requests
@@ -654,7 +655,27 @@ def ask(message, profile, kind=None, *, feedback=None, body_result=None, convers
         response = requests.post(
             url, headers=headers, json=payload, timeout=40, allow_redirects=False
         )
-        if 300 <= response.status_code < 400 or response.status_code in (401, 403, 404):
+        if kind and response.status_code in (502, 503, 504):
+            time.sleep(1)
+            response = requests.post(
+                url, headers=headers, json=payload, timeout=18, allow_redirects=False
+            )
+        if response.status_code in (502, 503, 504):
+            raise ValueError(
+                "The AI provider is temporarily unavailable. Try again later or use a "
+                "clearly labelled sample plan."
+            )
+        if response.status_code == 404:
+            raise ValueError(
+                "The configured AI model is unavailable for this key. Check the provider "
+                "and model settings, or use a sample plan."
+            )
+        if response.status_code in (401, 403):
+            raise ValueError(
+                "The AI provider rejected the key or its permissions. Check the key in "
+                "AI Settings or use a sample plan."
+            )
+        if 300 <= response.status_code < 400:
             raise ValueError(AI_UNAVAILABLE)
         if response.status_code == 429:
             raise ValueError("The AI service reached its request or usage limit. Try again later.")

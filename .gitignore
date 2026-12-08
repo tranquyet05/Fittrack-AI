@@ -11,6 +11,8 @@ tmp/
 FitTrack_Data/
 build/
 dist/
+dist-electron/
+electron/node_modules/
 *.exe
 *.db
 *.db-shm

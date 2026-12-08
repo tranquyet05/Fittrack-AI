@@ -10,12 +10,26 @@ and fitness coaching.
 
 ## Quick start
 
+### Electron desktop edition
+
+Build on Windows x64 after creating the compact backend EXE using
+`scripts/build_windows.py --runtime tmp/python-3.12.10-embed-amd64.zip --out FitTrack_Backend_AISettings.exe --single-exe --compact`.
+In `electron/`, run `npm ci` and then `npm run dist`. The portable output is
+`dist-electron-ai-settings/FitTrack_Electron_Portable.exe`. On first start the EXE extracts
+Electron and the bundled Python application; no Python installation is needed.
+The app opens in its own window. Closing the window stops the local server.
+The Electron edition keeps its local data in its own user data directory and does
+not import existing browser-edition accounts automatically. Online AI requires
+internet and a separate user-supplied test key in AI Coach → AI Settings.
+The package is unsigned unless a trusted code-signing workflow is configured;
+Windows security tools may block it even after an antivirus scan.
+
 ### Windows x64 portable edition
 
 The newer `FitTrack_Portable_Folder.zip` removes the custom self-extracting EXE.
 Extract all contents and open `Start_FitTrack.cmd`. Python, dependencies and models
 are included; no library installation or administrator access is needed. Online AI
-still requires internet and your own key under Account Profile → AI Settings.
+still requires internet and your own key under AI Coach → AI Settings.
 Keep the console open while using the app. This edition contains no private data or key.
 
 **Windows Smart App Control:** a message saying the publisher cannot be verified is
@@ -50,7 +64,7 @@ visit the local address printed in that window. Press `Ctrl+C` to stop.
 Body analysis, accounts, history, progress summaries, and sample plans work offline. To use
 online AI Coach, add your own key to the included `.env` beside the EXE, then open it again.
 The distributed configuration includes Gemini settings and an empty key. To test AI without
-editing any files, sign in, open **Account Profile → AI Settings**, paste a separate Gemini API
+editing any files, sign in, open **AI Coach → AI Settings**, paste a separate Gemini API
 key, and select **Test and use key**. That key takes precedence for the current sign-in session.
 FitTrack keeps it in memory for up to four hours and clears it when you remove it, sign out,
 or close the app. The test sends only a short message to Gemini.

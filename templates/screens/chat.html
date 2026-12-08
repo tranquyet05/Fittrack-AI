@@ -5,6 +5,26 @@
     <p class="intro">Ask a question or update the profile used to personalize your plans.</p>
     </div>
   </div>
+  <article class="card ai-settings-card">
+    <h2>AI Settings</h2>
+    <p class="fine">Add your Gemini test key to enable online coaching and AI plans.</p>
+    <p id="aiKeyStatus" class="fine" role="status"></p>
+    <form id="aiKeyForm" autocomplete="off">
+      <div>
+        <label for="geminiKey">Gemini test API key</label>
+        <input id="geminiKey" type="password" maxlength="256" autocomplete="off"
+               spellcheck="false" autocapitalize="off" required />
+        <p class="fine">
+          FitTrack sends a short test message to Gemini. The key is available only in
+          this sign-in session for up to four hours.
+        </p>
+      </div>
+      <div class="actions">
+        <button class="primary" type="submit">Test and use key</button>
+        <button id="removeAiKey" class="secondary" type="button" hidden>Remove test key</button>
+      </div>
+    </form>
+  </article>
   <div class="chat-layout">
     <article class="card chat-card">
       <div class="card-title">
@@ -20,7 +40,6 @@
       </div>
       <p id="aiStatus" class="provider-status" role="status"></p>
       <div class="actions">
-        <button class="secondary" type="button" data-open="account">AI Settings</button>
         <button type="button" class="secondary" data-open="workout">Sample workout</button
         ><button type="button" class="secondary" data-open="meal">Sample meal plan</button>
       </div>

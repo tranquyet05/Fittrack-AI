@@ -1,0 +1,38 @@
+{
+  "name": "fittrack-desktop",
+  "version": "1.0.0",
+  "description": "FitTrack AI desktop application",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "39.8.10",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "vn.fittrack.desktop",
+    "productName": "FitTrack AI",
+    "directories": {
+      "output": "../dist-electron-ai-settings"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../FitTrack_Backend_AISettings.exe",
+        "to": "FitTrackBackend.exe"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "FitTrack_Electron_Portable.exe"
+    }
+  }
+}

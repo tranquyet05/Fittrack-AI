@@ -56,6 +56,8 @@ def check(browser, url):
     expect(page.locator(".brand img")).to_have_attribute("src", "/static/fittrack-mark.svg")
     page.get_by_role("button", name="Open account profile").click()
     expect(page.locator("#account")).to_be_visible()
+    page.locator("[data-page=chat]").click()
+    expect(page.locator("#chat .ai-settings-card")).to_be_visible()
     page.route(
         "**/api/settings/ai",
         lambda route: route.fulfill(json={
@@ -71,6 +73,7 @@ def check(browser, url):
     page.get_by_role("button", name="Remove test key").click()
     expect(page.locator("#aiKeyStatus")).to_have_text("No AI key is configured.")
     page.unroute("**/api/settings/ai")
+    page.get_by_role("button", name="Open account profile").click()
     page.locator("#accountName").fill("Tên 123")
     page.locator("#accountForm button").click()
     expect(page.locator("#accountError")).to_contain_text("Full names")

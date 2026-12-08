@@ -380,7 +380,18 @@ nav .ai-badge {
 }
 
 .ai-settings-card {
+  margin-bottom: 24px;
+}
+
+.ai-settings-card form {
+  display: grid;
+  gap: 1rem;
   margin-top: 1rem;
+}
+
+.ai-settings-card input {
+  width: 100%;
+  max-width: 640px;
 }
 
 .account-card form {
